@@ -12,7 +12,6 @@ from extractor.core import (
 )
 from extractor.parsers.js_parser import _discover_js_ts_routes, _resolve_js_imports
 from extractor.parsers.python_parser import _discover_python_routes, _resolve_python_imports
-from extractor.parsers.java_parser import _discover_java_routes, _resolve_java_imports
 from extractor.parsers.openapi_parser import _discover_openapi_routes, _find_openapi_specs
 
 logger = logging.getLogger(__name__)
@@ -42,8 +41,6 @@ def discover_all_routes(absolute_repo_path: str) -> list[DiscoveredEndpoint]:
                 all_endpoints.extend(_discover_python_routes(tree, raw, str(fpath)))
             elif ext in (".js", ".mjs", ".cjs", ".ts", ".tsx"):
                 all_endpoints.extend(_discover_js_ts_routes(tree, raw, str(fpath)))
-            elif ext == ".java":
-                all_endpoints.extend(_discover_java_routes(tree, raw, str(fpath)))
         except Exception:
             logger.exception("Error scanning %s", fpath)
 
@@ -103,8 +100,6 @@ def extract_endpoint_context(
         import_map = _resolve_python_imports(tree, raw, repo)
     elif ext in (".js", ".mjs", ".cjs", ".ts", ".tsx"):
         import_map = _resolve_js_imports(tree, raw, fpath if isinstance(fpath, Path) else Path(endpoint.file_path))
-    elif ext == ".java":
-        import_map = _resolve_java_imports(tree, raw, repo)
     else:
         import_map = {}
 
@@ -165,18 +160,4 @@ def _enrich_openapi_context(ctx: EndpointContext, repo: Path) -> None:
                     if any(kw in path_lower for kw in ("controller", "resource", "handler", "endpoint", "api")):
                         if class_text not in [c for c in ctx.service_chunks]:
                             ctx.service_chunks.append(f"// --- Full controller from {fname} ---\n{class_text}")
-
-                        import_map = _resolve_java_imports(tree, raw, repo)
-                        for symbol, resolved in import_map.items():
-                            sym_lower = symbol.lower()
-                            resolved_lower = str(resolved).lower()
-                            body = _extract_class_body(resolved, symbol)
-                            if body is None:
-                                continue
-                            if any(kw in sym_lower or kw in resolved_lower for kw in ("model", "entity", "dto", "schema")):
-                                if body not in [c.split("\n", 1)[-1] if "\n" in c else c for c in ctx.model_chunks]:
-                                    ctx.model_chunks.append(f"// --- {symbol} from {resolved.name} ---\n{body}")
-                            elif any(kw in sym_lower or kw in resolved_lower for kw in ("data", "repository", "service", "dao")):
-                                if body not in [c.split("\n", 1)[-1] if "\n" in c else c for c in ctx.service_chunks]:
-                                    ctx.service_chunks.append(f"// --- {symbol} from {resolved.name} ---\n{body}")
                     return

@@ -43,8 +43,7 @@ Save to output/ directory
 
 | Language   | Frameworks Detected |
 |------------|---------------------|
-| Java       | Spring Boot (`@GetMapping`, `@PostMapping`, `@RequestMapping`), JAX-RS |
-| Python     | FastAPI, Flask |
+| Python     | FastAPI |
 | JavaScript | Express.js |
 | TypeScript | Express.js |
 | Any        | OpenAPI / Swagger specs (`openapi.yaml`, `swagger.yaml`) |
@@ -62,7 +61,6 @@ context-engine/
 │   ├── engine.py                  # Core pipeline: discover routes + extract context
 │   ├── core.py                    # Low-level: parse files, walk AST nodes, extract bodies
 │   └── parsers/
-│       ├── java_parser.py         # Java route discovery + import resolution
 │       ├── python_parser.py       # Python route discovery + import resolution
 │       ├── js_parser.py           # JS/TS route discovery + import resolution
 │       └── openapi_parser.py      # OpenAPI spec parsing + operationId matching
@@ -76,6 +74,12 @@ context-engine/
 ├── requirements.txt
 └── .env                           # OPENAI_API_KEY goes here
 ```
+
+---
+
+## Future Work
+
+- **Java & Flask Support**: Adding parsing logic for Java (Spring Boot, JAX-RS) and Python (Flask) is planned as a future extension.
 
 ---
 

@@ -5,7 +5,7 @@ from models.ast_models import DiscoveredEndpoint
 from extractor.core import _walk, _node_text
 
 def _discover_python_routes(tree: tree_sitter.Tree, source: bytes, file_path: str) -> list[DiscoveredEndpoint]:
-    """Scan a Python AST for FastAPI / Flask route decorators."""
+    """Scan a Python AST for FastAPI route decorators."""
     endpoints: list[DiscoveredEndpoint] = []
     root = tree.root_node
 
@@ -51,28 +51,7 @@ def _discover_python_routes(tree: tree_sitter.Tree, source: bytes, file_path: st
                 ))
                 continue
 
-            m2 = re.search(
-                r"@\w+\.route\s*\(\s*[\"']([^\"']+)[\"']",
-                dec_text,
-                re.IGNORECASE,
-            )
-            if m2:
-                route = m2.group(1)
-                methods_match = re.search(r"methods\s*=\s*\[([^\]]+)\]", dec_text)
-                methods = ["GET"]
-                if methods_match:
-                    methods = [m.strip().strip("\"'").upper() for m in methods_match.group(1).split(",")]
-                func_name = _node_text(func_def.child_by_field_name("name"), source) if func_def.child_by_field_name("name") else None
-                for method in methods:
-                    endpoints.append(DiscoveredEndpoint(
-                        method=method,
-                        route=route,
-                        file_path=file_path,
-                        handler_name=func_name,
-                        start_line=func_def.start_point[0] + 1,
-                        end_line=func_def.end_point[0] + 1,
-                        framework="flask",
-                    ))
+
 
     return endpoints
 

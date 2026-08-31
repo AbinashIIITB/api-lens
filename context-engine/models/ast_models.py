@@ -10,7 +10,7 @@ class DiscoveredEndpoint:
     handler_name: Optional[str] = None  # function / method name
     start_line: int = 0
     end_line: int = 0
-    framework: str = ""              # express | fastapi | flask | spring
+    framework: str = ""              # express | fastapi
 
 
 @dataclass
