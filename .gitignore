@@ -1,0 +1,73 @@
+# Environment & Secret Files
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.crt
+
+# Python Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python Cache and Bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Java & Maven Build Output
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+dependency-reduced-pom.xml
+
+# Application Output Directories & Logs
+output/
+context-engine/output/
+*.log
+*.sqlite
+*.db
+
+# IDE and Editor Files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+.cache/
+.idea_modules/
+atlassian-ide-plugin.xml
+.java-version
+
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
