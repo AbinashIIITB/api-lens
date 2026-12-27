@@ -11,13 +11,12 @@ logging.basicConfig(
 )
 
 app = FastAPI(
-    title="Context Engine",
+    title="API Lens — Context Engine",
     description=(
-        "Static-analysis + LLM microservice that extracts test context "
-        "from backend codebases.  Point it at a repo and get structured "
-        "Markdown test documentation for every endpoint."
+        "Tree-sitter AST endpoint discovery, deep context extraction, "
+        "MCP server, and automated runnable pytest / Jest edge-case test generator."
     ),
-    version="0.1.0",
+    version="0.2.0",
 )
 
 app.add_middleware(
@@ -27,9 +26,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 @app.get("/health", tags=["meta"])
 async def health():
-    return {"status": "ok", "service": "context-engine"}
+    return {"status": "ok", "service": "api-lens", "version": "0.2.0"}
+
 
 app.include_router(router)
 
